@@ -21,7 +21,7 @@ pip install -r requirements.txt
 Créer un fichier .env à la racine du projet avec :
 
 ```
-FLASK_SECRET_KEY=remplacez_par_une_valeur_unique
+FLASK_SECRET_KEY=creer_une_cle_aleatoire
 BALLDONTLIE_API_KEY=votre_cle_api
 ```
 
