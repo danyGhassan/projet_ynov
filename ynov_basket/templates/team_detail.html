@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ team.full_name }}</h2>
+  <div class="grid">
+    <article>
+      <header><strong>Team infos</strong></header>
+      <ul>
+        {% for k,v in team.items() if k != 'id' %}
+          <li><span class="mono">{{ k }}</span>: {{ v }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+
+  <h3>Team Players</h3>
+  {% if players %}
+    <div class="grid">
+      {% for p in players %}
+        <a class="card-link" href="{{ url_for('main.player_detail', player_id=p.id) }}">
+          <article>
+            <header><strong>{{ p.first_name }} {{ p.last_name }}</strong></header>
+            <p class="muted">Click Profil</p>
+          </article>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">None Players found for this team</p>
+  {% endif %}
+
+  <nav style="margin-top:1rem; display:flex; gap: .5rem;">
+    {% if prev_cursor %}
+      <a href="{{ url_for('main.team_detail', team_id=team.id, cursor=prev_cursor) }}">◀ Previous</a>
+    {% endif %}
+    {% if next_cursor %}
+      <a href="{{ url_for('main.team_detail', team_id=team.id, cursor=next_cursor) }}">Next ▶</a>
+    {% endif %}
+  </nav>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ player.first_name }} {{ player.last_name }}</h2>
+  <div class="grid">
+    <article>
+      <header><strong>Player Infos</strong></header>
+      <ul>
+        {% for k,v in player.items() if k != 'id' and k != 'team' %}
+          <li><span class="mono">{{ k }}</span>: {{ v if v not in [None,''] else '—' }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    <a class="card-link" href="{{ url_for('main.team_detail', team_id=player.team.id) }}">
+      <article>
+        <header><strong>Team</strong></header>
+        <p>{{ player.team.full_name }} <span class="muted">({{ player.team.abbreviation }})</span></p>
+        <p class="muted">Team</p>
+      </article>
+    </a>
+  </div>
+{% endblock %}

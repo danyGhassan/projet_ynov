@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Players</h2>
+  <form method="get" class="grid" style="grid-template-columns: 1fr auto auto; align-items: end;">
+    <label>Search (Last Name/First Name)
+      <input type="text" name="search" value="{{ request.args.get('search','') }}" placeholder="ex: curry" />
+    </label>
+    <label>Per page
+      <input type="number" min="1" max="100" name="per_page" value="{{ per_page }}" />
+    </label>
+    <button type="submit">Filter</button>
+  </form>
+  <div class="grid" style="margin-top:1rem;">
+    {% for p in players %}
+      <a class="card-link" href="{{ url_for('main.player_detail', player_id=p.id) }}">
+        <article>
+          <header><strong>{{ p.first_name }} {{ p.last_name }}</strong></header>
+          <p class="muted">See profil</p>
+        </article>
+      </a>
+    {% endfor %}
+  </div>
+  <nav style="margin-top:1rem; display:flex; gap: .5rem;">
+    {% if prev_cursor %}
+      <a href="{{ url_for('main.players', cursor=prev_cursor, per_page=per_page, search=request.args.get('search','')) }}">◀ Previous</a>
+    {% endif %}
+    {% if next_cursor %}
+      <a href="{{ url_for('main.players', cursor=next_cursor, per_page=per_page, search=request.args.get('search','')) }}">Next ▶</a>
+    {% endif %}
+  </nav>
+{% endblock %}

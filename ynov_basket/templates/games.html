@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Matchs</h2>
+  <form method="get" class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); align-items: end;">
+    <label>Season (ex: 2023)
+      <input type="number" name="season" value="{{ request.args.get('season','') }}" />
+    </label>
+    <label>From (AAAA-MM-JJ)
+      <input type="text" name="start_date" value="{{ request.args.get('start_date','') }}" />
+    </label>
+    <label>To (AAAA-MM-JJ)
+      <input type="text" name="end_date" value="{{ request.args.get('end_date','') }}" />
+    </label>
+    <label>Per page
+      <input type="number" min="1" max="100" name="per_page" value="{{ per_page }}" />
+    </label>
+    <button type="submit">Filtrer</button>
+  </form>
+  <div class="grid" style="margin-top:1rem;">
+    {% for g in games %}
+      <a class="card-link" href="{{ url_for('main.game_detail', game_id=g.id) }}">
+        <article>
+          <header><strong>{{ g.home_team.abbreviation }} <span class="muted">VS</span> {{ g.visitor_team.abbreviation }}</strong></header>
+          <p class="muted">{{ g.date_fmt }}</p>
+        </article>
+      </a>
+    {% endfor %}
+  </div>
+  <nav style="margin-top:1rem; display:flex; gap: .5rem;">
+    {% if prev_cursor %}
+      <a href="{{ url_for('main.games', cursor=prev_cursor, per_page=per_page, season=request.args.get('season',''), start_date=request.args.get('start_date',''), end_date=request.args.get('end_date','')) }}">◀ Previous</a>
+    {% endif %}
+    {% if next_cursor %}
+      <a href="{{ url_for('main.games', cursor=next_cursor, per_page=per_page, season=request.args.get('season',''), start_date=request.args.get('start_date',''), end_date=request.args.get('end_date','')) }}">Next ▶</a>
+    {% endif %}
+  </nav>
+{% endblock %}

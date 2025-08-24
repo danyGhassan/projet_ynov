@@ -1,0 +1,29 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+  
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+  
+.muted {
+    color: #667;
+    font-size: 0.9rem;
+}
+  
+.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+}
+  
+header nav a[aria-current="page"] {
+    font-weight: 700;
+}
+  
+.center {
+    text-align: center;
+}
+  

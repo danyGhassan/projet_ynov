@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or 'Ynov Basket' }}</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><strong>{{ config.APP_NAME }}</strong></li>
+        </ul>
+        <ul>
+          {% if session.get('user_email') %}
+            <li><a href="{{ url_for('main.players') }}" aria-current="{{ 'page' if active=='players' else 'false' }}">Players</a></li>
+            <li><a href="{{ url_for('main.teams') }}" aria-current="{{ 'page' if active=='teams' else 'false' }}">Teams</a></li>
+            <li><a href="{{ url_for('main.games') }}" aria-current="{{ 'page' if active=='games' else 'false' }}">Matchs</a></li>
+            <li><span class="muted">{{ session.get('user_email') }}</span></li>
+            <li><a href="{{ url_for('auth.logout') }}">Logout</a></li>
+          {% else %}
+            <li><a href="{{ url_for('auth.login') }}" aria-current="{{ 'page' if active=='login' else 'false' }}">Login</a></li>
+            <li><a href="{{ url_for('auth.register') }}" aria-current="{{ 'page' if active=='register' else 'false' }}">Register</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <article class="{{ 'secondary' if category=='info' else '' }}">
+              {{ message }}
+            </article>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+  </body>
+</html>

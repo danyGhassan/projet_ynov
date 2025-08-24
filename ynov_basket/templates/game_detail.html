@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ game.home_team.full_name }} <span class="muted">VS</span> {{ game.visitor_team.full_name }}</h2>
+  <p class="muted">Date : {{ date_fmt }} • Statut : {{ game.status }} • Période : {{ game.period }}</p>
+
+  <div class="grid">
+    <a class="card-link" href="{{ url_for('main.team_detail', team_id=game.home_team.id) }}">
+      <article>
+        <header><strong>Home Team</strong></header>
+        <p>{{ game.home_team.full_name }} ({{ game.home_team.abbreviation }})</p>
+      </article>
+    </a>
+    <a class="card-link" href="{{ url_for('main.team_detail', team_id=game.visitor_team.id) }}">
+      <article>
+        <header><strong>Away Team</strong></header>
+        <p>{{ game.visitor_team.full_name }} ({{ game.visitor_team.abbreviation }})</p>
+      </article>
+    </a>
+
+    <article>
+      <header><strong>Match infos</strong></header>
+      <ul>
+        {% for k,v in game.items() if k != 'id' %}
+          <li><span class="mono">{{ k }}</span>: {{ v }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+{% endblock %}
