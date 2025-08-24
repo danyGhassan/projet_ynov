@@ -12,6 +12,11 @@ Le projet comprend un système d’authentification (login + création de compte
 - pip (gestionnaire de paquets Python)
 
 ### 2. installer
+
+```
+git clone https://github.com/danyGhassan/projet_ynov.git
+```
+
 ```bash
 pip install -r requirements.txt
 ```
